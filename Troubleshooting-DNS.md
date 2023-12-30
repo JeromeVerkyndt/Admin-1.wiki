@@ -1,6 +1,24 @@
 # Situation 1
 ## Collecte des symptômes
 
+Symptôme : L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.
+
+Pour trouver la source du problème, je fais les tests suivants sur la machine “Client-1”:
+
+1. ping 192.168.0.4 ⇒ le ping fonctionne (donc le site est bien connecté au réseau et fonctionne )
+
+1. ping www.formation.lab ⇒ me renvoie nom hors service (ce qui confirme que le site est bien inaccessible en utilisant son nom de domaine)
+
+1. nslookup www.formation.lab ⇒ interroge bien le resolver mais renvoi “NXDOMAIN” ce qui veut dire que le domaine n’est pas trouver (confirme encore une fois qu’il y a une erreur dans l’assignation des noms de domaine, mais il faut savoir si le problème vient du résolveur ou du SOA)
+
+![IMG_7745](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/a882aff0-da70-4c39-ad4b-180c92ea8f89)
+
+
+1. nslookup www.formation.lab 192.168.0.2 ⇒ En interrogeant le serveur SOA par contre, on arrive à avoir l’adresse ip du site, ce qui veut dire que le SOA est bien configuré et que les noms de domaine sont bien assignés à leur ip.
+
+![IMG_7746](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/7a21701b-f7c0-4086-ac1b-9117f75530b1)
+
+
 ## Description du problème
 
 ## Proposition de solution
