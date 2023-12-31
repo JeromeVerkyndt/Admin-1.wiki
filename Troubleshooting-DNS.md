@@ -1,4 +1,15 @@
 # Situation 1
+
+## Collecte des symptômes
+
+## Description du problème
+
+## Proposition de solution
+
+
+
+
+# Situation 2
 ## Collecte des symptômes
 
 Symptôme : L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.
@@ -21,15 +32,10 @@ Pour trouver la source du problème, je fais les tests suivants sur la machine �
 
 ## Description du problème
 
-## Proposition de solution
-
-# Situation 2
-
-## Collecte des symptômes
-
-## Description du problème
+Après ces tests, on peut en conclure que le serveur www.formation.lab fonctionne et que le SOA fonctionne correctement, donc le problème vient du résolveur qui ne parvient pas à transiter les requêtes concernant la zone formation.lab au serveur SOA.
 
 ## Proposition de solution
+
 
 
 
