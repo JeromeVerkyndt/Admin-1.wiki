@@ -36,7 +36,23 @@ Après ces tests, on peut en conclure que le serveur www.formation.lab fonctionn
 
 ## Proposition de solution
 
+Pour régler ce problème, il faut modifier la configuration du resolver.(changer la configuration du fichier named.conf pour qu’il transite les requêtes de la zone formation.lab).
 
+Voilà les commandes à faire sur le resolver:
+
+1. service named stop
+
+1. nano /etc/bind/named.conf
+
+1. Il faut ajouter les lignes suivantes dans le fichier de configuration :
+
+![Sans titre](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/a791a032-ce02-4bff-9b7f-d17b0b5379c9)
+
+
+1. named -g 
+
+
+1. Ensuite, on fait les commandes suivantes sur la machine client pour voir si maintenant le serveur est joignable depuis le poste “Client-1
 
 
 # Situation 3
