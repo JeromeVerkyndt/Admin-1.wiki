@@ -59,6 +59,44 @@ Voilà les commandes à faire sur le resolver:
 
 ## Collecte des symptômes
 
+Symptôme : Comme pour la situation 2, l'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.
+
+Pour trouver la source du problème, je fais les tests suivant sur la machine “Client-1”:
+
+1. ping 192.168.0.4 ⇒ connexion possible avec les site www.formation.lab(Le server fonctionne bien)
+
+1. nslookup www.formation.lab 192.168.0.2 ⇒ n’arrive pas à avoir l’ip du site et même chose pour le soa, le dhcp etc. (il y a un problème avec les noms de domaine du serveur)
+
+1. nslookup 192.168.0.4 192.168.0.2 ⇒ Donne bien le nom de domaine du serveur (parcontre la zone revers fonctionne bien, car on arrive à avoir le nom de domaine avec l’ip)
+
+Sur le serveur SOA:
+
+1. il y a une erreur dans le fichier zone formation.lab, on voit un nom de serveur “soa.formation.lab.formation.lab", il y a donc une erreur dans la configuration du fichier zone “formation.lab ".
+
+
+
 ## Description du problème
 
+On peut déduire après ces tests que vu que le serveur fonctionne bien et est bien connecté et que la zone reverse fonctionne bien, le problème vient donc de la configuration de la zone “formation.lab” et le named-checkzone nous le confirme.
+
 ## Proposition de solution
+
+Pour résoudre ce problème, il faut corriger la configuration du fichier zone “formation.lab”
+
+Voilà les commandes à effectuer sur le serveur SOA:
+
+1. nano /etc/bind/formation.lab
+
+On voit que dans le fichier de configuration, il y a un problème à la ligne.
+
+
+
+Elle doit être changée par ça pour éviter la répétition comme on l'a vu dans l’erreur du fichier.
+
+
+
+
+1. Après, on peut sauvegarder les modifications et relancer le serveur avec
+named -g
+
+1. On peut ensuite faire les tests suivants sur la machine “Client-1” et on voit que tout marche correctement maintenant et que le serveur est joignable via son nom de dommaine.
