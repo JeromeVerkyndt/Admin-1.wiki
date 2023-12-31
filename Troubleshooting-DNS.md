@@ -48,11 +48,11 @@ Voilà les commandes à faire sur le resolver:
 
 ![Sans titre](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/a791a032-ce02-4bff-9b7f-d17b0b5379c9)
 
-
 1. named -g 
 
-
 1. Ensuite, on fait les commandes suivantes sur la machine client pour voir si maintenant le serveur est joignable depuis le poste “Client-1
+
+![IMG_7747](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/330998ce-1e6c-4623-9af8-bd3f8e3191d1)
 
 
 # Situation 3
