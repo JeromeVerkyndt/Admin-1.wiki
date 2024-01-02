@@ -67,12 +67,19 @@ Pour trouver la source du problème, je fais les tests suivant sur la machine �
 
 1. nslookup www.formation.lab 192.168.0.2 ⇒ n’arrive pas à avoir l’ip du site et même chose pour le soa, le dhcp etc. (il y a un problème avec les noms de domaine du serveur)
 
+![ ](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/f86944c1-edd8-4cd2-8c59-0b14327b96de)
+
+
 1. nslookup 192.168.0.4 192.168.0.2 ⇒ Donne bien le nom de domaine du serveur (parcontre la zone revers fonctionne bien, car on arrive à avoir le nom de domaine avec l’ip)
+
+![IMG_7755](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/11a102cf-0b31-4d29-a6c5-67a6b9aaee43)
+
 
 Sur le serveur SOA:
 
 1. il y a une erreur dans le fichier zone formation.lab, on voit un nom de serveur “soa.formation.lab.formation.lab", il y a donc une erreur dans la configuration du fichier zone “formation.lab ".
 
+![IMG_7756](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/feec56c9-30ba-4b29-aa48-7463bd3ec1b2)
 
 
 ## Description du problème
@@ -87,16 +94,26 @@ Voilà les commandes à effectuer sur le serveur SOA:
 
 1. nano /etc/bind/formation.lab
 
+![IMG_7766](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/3d22c254-a8c4-47c7-b504-f8a42f0ca3c7)
+
 On voit que dans le fichier de configuration, il y a un problème à la ligne.
 
-
+* @      IN      NS      soa.formation.lab    
 
 Elle doit être changée par ça pour éviter la répétition comme on l'a vu dans l’erreur du fichier.
 
+* @      IN      NS      soa
 
+On peut voir après ce changement qu'il n'y a plus d'erreur dans le fichier zone.
 
+![IMG_7757](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/7bccc191-41b5-450c-853c-0e5b25a74fbc)
 
 1. Après, on peut sauvegarder les modifications et relancer le serveur avec
 named -g
 
 1. On peut ensuite faire les tests suivants sur la machine “Client-1” et on voit que tout marche correctement maintenant et que le serveur est joignable via son nom de dommaine.
+
+![IMG_7761](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/88e9b34d-0775-4813-8dcf-a7681ea11f58)
+
+
+![IMG_7759](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/68031303-24e7-45f5-b862-150212e253f9)
