@@ -22,7 +22,7 @@ dig www.google.com ⇒ ne marche pas mais comme la commande d'avant a fonctionne
 
 ## Description du problème
 
-Le réseau est bien connecter a internet et le résolver du réseau fonctione bien car quand on fait une demande pour le domaine www.google.com le résolver fonctionne. Enfaite quand on essaye de faire une requete sur www.google.com sans spécifier le résolver ca ne marche pas. Ce qui veut dir que le serveur DHCP n'a pas attribuer ou attribuer un mauvais serveur DNS a la machine Client. Donc le problème viens de la configuration du DHCP 
+Le réseau est bien connecté à internet et le résolver du réseau fonctionne bien, car quand on fait une demande pour le domaine www.google.com le résolver fonctionne. Enfaite quand on essaie de faire une requête sur www.google.com sans spécifier le résolver ca ne marche pas. Ce qui veut dire que le serveur DHCP n'a pas attribué ou attribué un mauvais serveur DNS à la machine Client. Donc le problème vient de la configuration du DHCP.
 
 ## Proposition de solution
 
