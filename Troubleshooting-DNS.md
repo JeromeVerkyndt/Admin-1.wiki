@@ -2,10 +2,51 @@
 
 ## Collecte des symptômes
 
+Symptôme : L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau. 
+
+Pour trouver la source du problème, je fais les tests suivants sur la machine “Client-1”:
+
+ping www.google.com ⇒ le ping ne marche pas
+
+ping 8.8.8.8 ⇒ le ping marche donc le réseau est bien connecter a internet
+
+![IMG_7782](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/496a03e6-5f3a-4bb2-93d0-f8d17e9466b2)
+
+dig @192.168.0.1 www.google.com ⇒ la commande marche donc le résolver fonctionne bien
+
+![IMG_7781](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/b607e7a1-a006-42b5-bce3-1fb2eede2cd7)
+
+dig www.google.com ⇒ ne marche pas mais comme la commande d'avant a fonctionner c'est que le problème ne viens pas du résolver.
+
+![IMG_7783](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/a83cd0cd-cbe7-46da-9ace-b3739a23b151)
+
 ## Description du problème
+
+Le réseau est bien connecter a internet et le résolver du réseau fonctione bien car quand on fait une demande pour le domaine www.google.com le résolver fonctionne. Enfaite quand on essaye de faire une requete sur www.google.com sans spécifier le résolver ca ne marche pas. Ce qui veut dir que le serveur DHCP n'a pas attribuer ou attribuer un mauvais serveur DNS a la machine Client. Donc le problème viens de la configuration du DHCP 
 
 ## Proposition de solution
 
+Pour régler le problème il faut donc modifier la configuration du DHCP.
+voici les commandes a faire dans le serveur DHCP:
+
+1. service isc-dhcp-server stop ⇒ pour stoper le serveur
+
+1. nano /etc/dhcp/dhcpd.conf ⇒ ouvre la configuration du serveur DHCP et on voit qu'il manque l'address du resolver dans la configuration
+
+![IMG_7784](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/5754fa3d-3b76-4a39-9cc6-62d62a17a180)
+
+Donc on ajoute le resolver a la config du DHCP
+
+![IMG_7785](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/67e425b5-c6b0-40cb-b5c1-5848c0efaa18)
+
+
+1. service isc-dhcp-server start ⇒ on relance le DHCP
+
+
+1. On fais une nouvel demande DHCP avec dhclient pour récupérer les modification effectuer sur le DHCP (ici l'ip du résolver). On fait un dig www.google.com ⇒ on voit que la machine connais l'ip du résolver et qu'elle peut se connecter a internet via des noms de domaine.
+
+
+![IMG_7786](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/171c22e1-0677-4231-b230-4e814013179c)
 
 
 
