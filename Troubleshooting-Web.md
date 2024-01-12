@@ -3,11 +3,11 @@
 ## Collecte des symptômes
 la situation: Le site web interne de l'entreprise qui vous consulte a toujours été accessible via www.formation.lab ou bien 192.168.0.4. Malheureusement, ce site n'est plus accessible aujourd'hui. Pourriez-vous jeter un coup d'œil afin de trouver une solution au problème?
 
-* Pour commencer je lance une cpture wireshark sur la machine client-1 et je tape dans la machine client-1 "links http://www.formation.lab".
-* On voit dans wireshark que le resolver fonctionne bien car récupère bien l'address du serveur(trame 65 à 68)
-* A la trame 69 on voit que la machine client essaye de se connecter au serveur via le port 80 (etabli une connexion SYN)
-* Mais a la trame 70 on voit on voit que le serveur envoie qu'il ne sais pas se connecter au serveur il envoie un RST (reset) à la machine client-1 ce qui veut dir qu'il demande un réinitialisation de connexion car il n'a pas su se connecter.
-* En essayant avec un "links http://www.formation.lab" on a la même chose (trame 91 à 96)
+* Pour commencer, je lance une capture Wireshark sur la machine client-1 et je tape dans la machine client-1 "links http://www.formation.lab".
+* On voit dans Wireshark que le resolver fonctionne bien, car récupère bien l'adresse du serveur (trame 65 à 68)
+* À la trame 69 on voit que la machine client essaye de se connecter au serveur via le port 80 (établi une connexion SYN)
+* Mais à la trame 70, on voit que le serveur envoie qu'il ne sait pas se connecter au serveur, il envoie un RST (reset) à la machine client-1, ce qui veut dire qu'il demande une réinitialisation de connexion, car il n'a pas su se connecter.
+* En essayant avec un "links http://www.formation.lab" on a la même chose (trame 91 à 96).
 
 ph
 
@@ -20,7 +20,7 @@ ph
 
 ## Description du problème
 
-On voit avec wireshark que l'on arrive pas a se connecter au serveur car le serveur envoi un tram TCP avec [RST] ce qui veut dir reset donc le serveur veut essayer de rénitialiser une connexion. Donc la problème viens de la connexion et souvent quand on a un RST ca peut venir du port de connexion. Avec netstat on voit bien que le serveur n'écoute pas sur le port 80 ce qui nous confirme que le problème vien surment du fait que le serveur na pas été configurer pour écouter sur le port 80.
+On voit avec Wireshark que l'on n'arrive pas à se connecter au serveur, car le serveur envoie un tram TCP avec [RST] ce qui veut dire reset donc le serveur veut essayer de réinitialiser une connexion. Donc le problème vient de la connexion et souvent quand on a un RST ca peut venir du port de connexion. Avec netstat, on voit bien que le serveur n'écoute pas sur le port 80 ce qui nous confirme que le problème vient sûrement du fait que le serveur n'a pas été configuré pour écouter sur le port 80.
 
 
 
@@ -36,5 +36,48 @@ ph
 ph
 
 * On peut maintenant se connecter au server depuis la machine client-1 et on peut voir que la machine récupère bien la page avec les trames ci dessou (169 à 195)
+
+
+
+
+# Situation 2
+
+## Collecte des symptômes
+situation: La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
+
+On fait un requête au serveur avec la machine client "links http://www.formation.lab" et on regarde avec la capture wireshark ce que ça fait.
+Trame 12: Le client fait une requête http au serveur formation.lab (GET). Un requête d'une ressource à la racine du serveur
+Trame 14: Le serveur envoie au client "404 not found" ce qui veut dir qu il n'a pas trouver (localiser) les ressource demandé.
+
+On a fait la même chose avec "links http://192.168.0.4" et on a la meme chos comme résultat dans les trame
+Trame 29: Le client fait une requête http au serveur formation.lab (GET). Un requête d'une ressource à la racine du serveur
+Trame 31: Le serveur envoie au client "404 not found" ce qui veut dir qu il n'a pas trouver (localiser) les ressource demandé.
+
+Parcontre quand on fait avec "links http://192.168.0.4/index.html" là la machine client arrive bien a récupérer la page index du site
+Trame 39: Le client demande une ressource "index.html" 
+trames 38 à 47: Le serveur envoie bien avec TCP les ressource de la page index.html demander par la requête http précédente
+Trame 48:indique que la requête http précédente à été traité avec succès par le serveur (les ressources de la page ont bien été trouver et envoyé au client)
+
+ph
+
+
+## Description du problème
+
+Le problème vient de la configuration du serveur. Il n'y a pas de fichiers à envoyer par défaut par le serveur quand il n'y a pas de pages spécifiées dans le lien HTTP. Car quand on ajoute "/index.html" il affiche bien cette page html.
+
+
+## Proposition de solution
+
+Pour résoudre ce problème il faut modifier la configuration du serveur apache pour qu'il envoie bien par défaut le fichier "index.html". Il faut ajouter ces trois dernière lignes.
+
+ph
+
+
+Et maintenat on voit bien avec les tramme wiresharque que juste en faisant "links http://www.formation.lab" il envoit bien une page html au client (la page est la page index.html) sans devoir la spécifier dans la reqête http.
+Trame 9: Le client fait une requête http au serveur formation.lab (GET). Un requête d'une ressource à la racine du serveur
+trames 10 à 17: Le serveur envoie bien avec TCP les ressource de la page (index.html) demander par la requête http précédente
+Trame 18:indique que la requête http précédente à été traité avec succès par le serveur (les ressources de la page ont bien été trouver et envoyé au client)
+
+<img width="1463" alt="Sans titred" src="https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/3509ea79-1b3c-4881-bdc8-db552caec408">
 
 
