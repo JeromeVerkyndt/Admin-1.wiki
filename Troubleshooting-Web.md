@@ -46,19 +46,19 @@ ph
 situation: La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
 
 On fait une requête au serveur avec la machine client "links http://www.formation.lab" et on regarde avec la capture wireshark ce que ça fait.
-Trame 12: Le client fait une requête http au serveur formation.lab (GET). Un requête d'une ressource à la racine du serveur
-Trame 14: Le serveur envoie au client "404 not found" ce qui veut dir qu'il n'a pas trouver (localiser) les ressource demandé.
+* Trame 12: Le client fait une requête http au serveur formation.lab (GET). Un requête d'une ressource à la racine du serveur
+* Trame 14: Le serveur envoie au client "404 not found" ce qui veut dir qu'il n'a pas trouver (localiser) les ressource demandé.
 
 On a fait la même chose avec "links http://192.168.0.4" et on a la même chose comme résultat dans les trame
-Trame 29: Le client fait une requête http au serveur formation.lab (GET). Un requête d'une ressource à la racine du serveur
-Trame 31: Le serveur envoie au client "404 not found" ce qui veut dir qu'il n'a pas trouver (localiser) les ressource demandé.
+* Trame 29: Le client fait une requête http au serveur formation.lab (GET). Un requête d'une ressource à la racine du serveur
+* Trame 31: Le serveur envoie au client "404 not found" ce qui veut dir qu'il n'a pas trouver (localiser) les ressource demandé.
 
 Parcontre quand on fait avec "links http://192.168.0.4/index.html" là la machine client arrive bien a récupérer la page index du site
-Trame 39: Le client demande une ressource "index.html" 
-trames 38 à 47: Le serveur envoie bien avec TCP les ressource de la page index.html demander par la requête http précédente
-Trame 48:indique que la requête http précédente à été traité avec succès par le serveur (les ressources de la page ont bien été trouver et envoyé au client)
+* Trame 39: Le client demande une ressource "index.html" 
+* Trames 38 à 47: Le serveur envoie bien avec TCP les ressource de la page index.html demander par la requête http précédente
+* Trame 48:indique que la requête http précédente à été traité avec succès par le serveur (les ressources de la page ont bien été trouver et envoyé au client)
 
-ph
+<img width="1461" alt="t" src="https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/c6adaba2-55ac-4958-8eec-362d218608f9">
 
 
 ## Description du problème
