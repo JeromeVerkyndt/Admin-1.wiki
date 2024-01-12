@@ -11,6 +11,8 @@ la situation: Le site web interne de l'entreprise qui vous consulte a toujours �
 
 <img width="1462" alt="jj" src="https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/e9097a87-a2ed-47d2-b4ca-632c6fd70c14">
 
+voila la capture complète: [https://ephec-my.sharepoint.com/:u:/r/personal/he202114_students_ephec_be/Documents/wireshark%20troobleshhotin/1.1.pcapng?csf=1&web=1&e=Vjmb7z](capture)
+
 * Comme on sait que le problème viens du server WWW on va verifier la configue du server, voir sur quel port il écoute et voir si le serveur apache est activé.
 
 ![IMG_7789](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/783338ff-fe79-48df-8514-df71438f6084)
@@ -58,6 +60,8 @@ Parcontre quand on fait avec "links http://192.168.0.4/index.html" là la machin
 
 <img width="1461" alt="t" src="https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/c6adaba2-55ac-4958-8eec-362d218608f9">
 
+Voila la capture: [https://ephec-my.sharepoint.com/:u:/r/personal/he202114_students_ephec_be/Documents/wireshark%20troobleshhotin/2.1.pcapng?csf=1&web=1&e=DNjUOU](capture partie 1)
+
 
 ## Description du problème
 
@@ -76,5 +80,7 @@ trames 10 à 17: Le serveur envoie bien avec TCP les ressource de la page (index
 Trame 18:indique que la requête http précédente à été traité avec succès par le serveur (les ressources de la page ont bien été trouver et envoyé au client)
 
 <img width="1463" alt="Sans titred" src="https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/3509ea79-1b3c-4881-bdc8-db552caec408">
+
+Voila la capture:[https://ephec-my.sharepoint.com/:u:/r/personal/he202114_students_ephec_be/Documents/wireshark%20troobleshhotin/2.2.pcapng?csf=1&web=1&e=VadWSB](capture partie 2)
 
 
