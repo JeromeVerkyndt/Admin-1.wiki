@@ -13,8 +13,7 @@ la situation: Le site web interne de l'entreprise qui vous consulte a toujours �
 
 * Comme on sait que le problème viens du server WWW on va verifier la configue du server, voir sur quel port il écoute et voir si le serveur apache est activé.
 
-ph
-
+![IMG_7789](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/783338ff-fe79-48df-8514-df71438f6084)
 
 * On voit que la config du server est ok et que le server est bien activer, mais on voit avec netstat -nltp que le serveur n'écoute pas sur le port 80 mais 8080.
 
@@ -28,16 +27,15 @@ On voit avec Wireshark que l'on n'arrive pas à se connecter au serveur, car le 
 
 * Pour résoudre se problème on va devoir changer la config du serveur apache (apache2.conf) pour qu'il écoute sur le port 80 (Listen 80)
 
-ph
-
+![IMG_7793](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/b38b58ed-20cd-4e5e-8fac-c91b78548d4d)
 
 * Apres ca on peut relancer le serveur pour appliquer les modifications et vérifier si le serveur écoute maintenant sur le port 80
 
-ph
+![IMG_7792](https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/e3e38633-bffe-4aa8-b891-62ce7c0bb175)
 
 * On peut maintenant se connecter au server depuis la machine client-1 et on peut voir que la machine récupère bien la page avec les trames ci dessou (169 à 195)
 
-
+<img width="1449" alt="der" src="https://github.com/JeromeVerkyndt/Admin-1/assets/92804246/2a43f659-385a-4cd5-b2dc-942b492544d1">
 
 
 # Situation 2
